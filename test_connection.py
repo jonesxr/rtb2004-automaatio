@@ -78,27 +78,29 @@ def check_vcp():
 
 def check_pyvisa():
     print("\n" + "=" * 60)
-    print("3. Tarkistetaan PyVISA / USBTMC -tila...")
+    print("4. Tarkistetaan PyVISA / USBTMC -tila...")
     try:
         import pyvisa
         rm = pyvisa.ResourceManager("@py")
         resources = rm.list_resources()
         print("   Havaitut VISA-resurssit:")
-        found_scope = False
+        visa_ok = False
         for r in resources:
             if "0x0AAD" in r or "0x0aad" in r or "USB" in r:
                 print(f"   * {r}")
-                found_scope = True
                 try:
                     inst = rm.open_resource(r)
                     inst.timeout = 3000
                     idn = inst.query("*IDN?")
+                    inst.close()
                     print(f"   ==> ONNISTUI (USBTMC): {idn.strip()}")
+                    visa_ok = True
                 except Exception as e:
                     print(f"   Virhe kyselyssä {r}: {e}")
-        if not found_scope:
-            print("   Ei suoria USBTMC-resursseja (USB0::...).")
-        return found_scope
+        if not visa_ok:
+            print("   Ei toimivia suoria USBTMC-resursseja (USB0::...).")
+        rm.close()
+        return visa_ok
     except Exception as e:
         print(f"   PyVISA-tarkistusvirhe: {e}")
         return False

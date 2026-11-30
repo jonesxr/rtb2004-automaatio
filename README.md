@@ -1,28 +1,22 @@
-# Rohde & Schwarz RTB2004 – Automaatio ja SCPI-ohjaus
+# Rohde & Schwarz RTB2004 – 4-kanavainen CLI & Automaatio
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![Laite](https://img.shields.io/badge/Oskilloskooppi-R%26S%20RTB2004-0088ce)
-![Liitäntä](https://img.shields.io/badge/Liit%C3%A4nt%C3%A4-USBTMC%20%7C%20VISA%20%7C%20VCP-green)
+![Liitäntä](https://img.shields.io/badge/Liit%C3%A4nt%C3%A4-USBTMC%20%7C%20VISA%20%7C%20VCP%20%7C%20LAN-green)
 
-Python-pohjainen ohjaus- ja automaatiotyökalupaketti **Rohde & Schwarz RTB2004** -digitaalioskilloskoopille. Projekti tarjoaa sekä valmiit komentoriviskriptit yleisimpiin mittauksiin että modulaarisen `RTB2004`-Python-luokan omien mittausautomaatioiden rakentamiseen.
-
----
-
-## Ominaisuudet
-
-- **Automaattinen laitehaku:** Tukee suoraa Linuxin `/dev/usbtmc*`-laitetiedostoa, PyVISA (`@py`) -USBTMC-yhteyttä sekä USB VCP -virtuaalisarjaporttia (`/dev/ttyACM*`).
-- **Ruudunkaappaukset:** Tallentaa oskilloskoopin näytön PNG-kuvana aikaleimalla (`screenshots/`).
-- **Automaattiset mittaukset:** Lukee suoraan skoopin mittauspaikoista mm. huippu-huippu-jännitteen (Vpp), taajuuden, RMS-jännitteen ja amplitudin.
-- **Aaltomuotojen talteenotto:** Hakee 32-bittisen binäärisen raakadatan (`REAL,32`), tallentaa sen CSV-tiedostoksi ja piirtää kuvaajan (`data/`).
-- **Komentoriviapu (`run.sh`):** Luo Python-virtuaaliympäristön automaattisesti ensimmäisellä ajokerralla.
+Python-pohjainen 4-kanavainen komentoriviohjain (`./rtb`) ja SCPI-automaatiokirjasto **Rohde & Schwarz RTB2004** -digitaalioskilloskoopille. Suunniteltu korvaamaan etupaneelin monimutkaiset valikot selkeillä komennoilla, ihmisluettavilla yksiköillä (`500mV`, `2ms`, `10x`), valmiilla preseteillä ja automaattisella ruudunkaappauksella.
 
 ---
 
-## Esivaatimukset
+## Keskeiset ominaisuudet
 
-- **Käyttöjärjestelmä:** Linux (testattu Ubuntu/Debian-ympäristössä)
-- **Python:** 3.8 tai uudempi (`python3-venv` asennettuna)
-- **Laite:** Rohde & Schwarz RTB2004 kytkettynä USB-kaapelilla takapaneelin **USB Device** -porttiin (`0aad:01d7`)
+- **4-kanavainen tilannekuva (`./rtb status`):** Värikoodattu (CH1 keltainen, CH2 vihreä, CH3 oranssi, CH4 sininen) kooste kanavista, aika-akselista ja triggeristä yhdellä silmäyksellä.
+- **Preset-järjestelmä (`./rtb preset`):** Yleiskäyttöiset elektroniikkapresetit (`audio`, `ripple`, `power-rail`, `logic3v3`, `logic5v`), projektikohtaiset presetit (`presets/projects/piezo_eq/`) sekä omien asetusten tallennus (`preset save`).
+- **Automaattinen kuvakaappaus (`./rtb shot` / `--shot`):** Tallentaa skoopin ruudun aikaleimalla ja kuvaavalla nimellä, yksittäisen liipaisun jälkeen (`--after-single`) tai määräajoin (`--interval`).
+- **Monikanavaiset mittaukset & vahvistuslaskuri (`./rtb measure`):** Mittaa kaikki aktiiviset kanavat kerralla, tukee reaaliaikaista seurantaa (`--watch`) ja kahden kanavan dB-vahvistusta (`--gain 1 2`).
+- **Synkronoitu aaltomuotokaappaus & FFT (`./rtb capture`):** Tallentaa 1–4 kanavan raakadatan CSV-tiedostoksi ja piirtää selkeän monikanavakuvaajan automaattisella aikayksiköllä (`ns`/`µs`/`ms`/`s`) sekä halutessa FFT-spektrin (`--fft`).
+- **Yhden komennon labraraportti (`./rtb report`):** Luo aikaleimatun kansion, jossa on ruudunkaappaus, aaltomuoto (CSV + PNG), JSON-mittaukset ja valmis Markdown-yhteenveto.
+- **Interaktiivinen tila (`./rtb shell`):** Pitää USB/LAN-yhteyden auki nopeaa työpöytätyöskentelyä varten.
 
 ---
 
@@ -30,17 +24,16 @@ Python-pohjainen ohjaus- ja automaatiotyökalupaketti **Rohde & Schwarz RTB2004*
 
 ### 1. Oskilloskoopin USB-tilan asetus
 
-Tehdasasetuksena RTB2004 on usein **MTP-tilassa** (tiedonsiirtotila), jolloin SCPI-ohjaus ei toimi. Vaihda USB-tila skoopista:
+Vaihda skoopin USB-tila pois MTP-tilasta:
 
-1. Paina etupaneelista **[SETUP]** (tai kosketa näytön oikean yläkulman yhteysikonia).
-2. Valitse **[Interface]** -> **[USB]** -> **[Parameter]**.
-3. Valitse jompikumpi:
-   - **USB TMC** *(suositus)* – nopein ja luotettavin SCPI-ohjaukseen.
-   - **USB VCP** – virtuaalinen sarjaportti (`/dev/ttyACM0`), ei vaadi erillisiä udev-sääntöjä, jos käyttäjä kuuluu `dialout`-ryhmään.
+1. Paina etupaneelista **[SETUP]** -> **[Interface]** -> **[USB]** -> **[Parameter]**.
+2. Valitse **USB TMC** *(suositus)* tai **USB VCP** (`/dev/ttyACM0`).
 
-### 2. Linuxin käyttöoikeudet USB TMC -tilalle (udev-sääntö)
+*(Vaihtoehtoisesti voit ohjata skooppia myös lähiverkon yli antamalla `--host <IP>`.)*
 
-Jos käytät **USB TMC** -tilaa ja `/dev/usbtmc0` antaa `Permission denied` -virheen, lisää udev-sääntö:
+### 2. Linuxin udev-sääntö USB TMC -tilalle
+
+Jos `/dev/usbtmc0` antaa `Permission denied` -virheen:
 
 ```bash
 echo 'SUBSYSTEM=="usbmisc", KERNEL=="usbtmc*", MODE="0666", GROUP="plugdev"' \
@@ -54,94 +47,52 @@ sudo udevadm trigger
 ```bash
 git clone git@github.com:jonesxr/rtb2004-automaatio.git
 cd rtb2004-automaatio
-chmod +x run.sh
+chmod +x rtb run.sh
 ./run.sh test
 ```
 
-Ensimmäinen `./run.sh`-ajo luo `venv/`-virtuaaliympäristön ja asentaa tarvittavat riippuvuudet automaattisesti. Halutessasi voit asentaa ne myös käsin:
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
+Ensimmäinen `./rtb`- tai `./run.sh`-ajo luo `venv/`-virtuaaliympäristön ja asentaa riippuvuudet ([requirements.txt](file:///home/jouni/Desktop/oskiloskooppi/requirements.txt)) automaattisesti.
 
 ---
 
-## Käyttö komentoriviltä (`run.sh`)
+## CLI-pikakäyttöohje (`./rtb`)
 
+### Tilannekuva ja perusohjaus
 ```bash
-# Testaa USB-tila, käyttöoikeudet ja SCPI-yhteys (*IDN?)
-./run.sh test
-
-# Ota kuvakaappaus ruudulta -> screenshots/scope_YYYYMMDD_HHMMSS.png
-./run.sh screenshot
-
-# Lue kanavan 1 automaattimittaukset (Vpp, Taajuus, Vrms, Amplitudi)
-./run.sh measure
-
-# Kaappaa kanavan 1 aaltomuoto -> data/waveform_ch1_YYYYMMDD_HHMMSS.{csv,png}
-./run.sh waveform
-
-# Aja oma Python-skripti projektin virtuaaliympäristössä
-./run.sh oma_skripti.py
+./rtb status                                       # 4 kanavan tilataulukko
+./rtb auto                                         # Autoset
+./rtb run  |  ./rtb stop  |  ./rtb single          # Kaappaustilan ohjaus
+./rtb ch 1 --on --scale 500mV --coupling ac --probe 10x --label "IN"
+./rtb ch 3 4 --off                                 # Sammuta kanavat 3 ja 4
+./rtb time 500us                                   # Aika-akseli 500 us/div
+./rtb trig ch1 1.65V rising --mode normal          # Reunalaukaisu
 ```
 
----
-
-## Käyttö Python-kirjastona
-
-`scope_controller.py` sisältää `RTB2004`-luokan, jolla voit rakentaa omia mittaussekvenssejä:
-
-```python
-from scope_controller import RTB2004
-
-# Yhdistää automaattisesti (USBTMC -> PyVISA -> USB VCP)
-scope = RTB2004()
-
-try:
-    print("Laite:", scope.get_id())
-
-    # Aika-akseli: 1 ms/div
-    scope.configure_timebase(scale=1e-3)
-
-    # Kanava 1: 500 mV/div, DC-kytkentä
-    scope.configure_channel(channel=1, scale=0.5, offset=0.0, coupling="DC")
-
-    # Liipaisin: CH1, nouseva reuna, 0.0 V, AUTO-tila
-    scope.configure_trigger(source="CHAN1", mode="AUTO", level=0.0, slope="POS")
-
-    # Automaattimittaukset
-    vpp = scope.measure(slot=1, channel=1, meas_type="PEAK")
-    freq = scope.measure(slot=2, channel=1, meas_type="FREQ")
-    print(f"Vpp: {vpp} V, Taajuus: {freq} Hz")
-
-    # Kuvakaappaus ja aaltomuoto
-    scope.get_screenshot("screenshots/mittaus_1.png")
-    times, voltages = scope.get_waveform(
-        channel=1,
-        save_csv="data/mittaus_1.csv",
-        save_plot="data/mittaus_1.png",
-    )
-finally:
-    scope.close()
+### Presetit (yleiset + projektikohtaiset + omat)
+```bash
+./rtb preset list                                  # Listaa kaikki presetit
+./rtb preset show piezo-chain                      # Näytä asetukset ja koepisteohje (ilman skooppia)
+./rtb preset load piezo-chain                      # Lataa asetukset skoopille
+./rtb preset save oma_testi --desc "Oma kytkentä"  # Tallenna skoopin nykytila presets/custom/-kansioon
 ```
 
-### Tuetut `RTB2004`-metodit
+### Automaattinen kuvakaappaus
+```bash
+./rtb shot "tilt_eq_1khz"                          # -> screenshots/YYYYMMDD_HHMMSS_tilt_eq_1khz.png
+./rtb shot "clip_pulssi" --after-single            # Odottaa SINGLE-liipaisua ja ottaa heti kuvan
+./rtb shot "drift" --interval 10s --count 6        # 6 kuvaa 10 s välein
+./rtb shot "raportti" --dir /polku/kansioon        # Tallenna haluttuun kansioon
+```
 
-| Metodi | Kuvaus |
-| :--- | :--- |
-| `get_id()` | Palauttaa laitteen `*IDN?`-tunnisteen |
-| `reset()` | Palauttaa tehdasasetukset (`*RST`) |
-| `run()` / `stop()` / `single()` | Ohjaa skoopin kaappaustilaa |
-| `wait_complete()` | Odottaa edellisen komennon valmistumista (`*OPC?`) |
-| `configure_channel(...)` | Asettaa kanavan tilan, asteikon (`V/div`), offsetin ja kytkennän (`AC`/`DC`) |
-| `configure_timebase(...)` | Asettaa aika-akselin asteikon (`s/div`) ja viiveen |
-| `configure_trigger(...)` | Konfiguroi reunalaukaisun (lähde, tila, taso, reuna) |
-| `measure(slot, channel, meas_type)` | Lukee automaattimittauksen (`PEAK`, `FREQ`, `PER`, `RMS`, `MEAN`, `HIGH`, `LOW`, `AMPL`) |
-| `get_screenshot(filepath)` | Tallentaa näytön PNG-tiedostoksi (`:HCOP:DATA?`) |
-| `get_waveform(channel, save_csv, save_plot)` | Hakee kanavan raakadatan ja tallentaa haluttaessa CSV:n ja PNG-kuvaajan |
-| `write(cmd)` / `query(cmd)` / `query_binary(cmd)` | Suora SCPI-komentojen lähetys ja luku |
+### Mittaukset, aaltomuodot ja raportit
+```bash
+./rtb measure                                      # Mittaa kaikki aktiiviset kanavat
+./rtb measure --gain 1 2 --shot "eq_1khz"          # Mittaus + CH2/CH1 vahvistus (x ja dB) + kuva
+./rtb measure --watch                              # Reaaliaikainen mittaristo terminaaliin
+./rtb capture "preamp" --single --fft --shot       # Monikanava CSV + PNG (FFT) + ruutukuva
+./rtb report "virtalahde_kuormassa" --fft          # Täydellinen raporttikansio (Markdown + kuvat + CSV)
+./rtb shell                                        # Interaktiivinen rtb>-istunto
+```
 
 ---
 
@@ -149,15 +100,40 @@ finally:
 
 ```text
 rtb2004-automaatio/
-├── scope_controller.py   # RTB2004-ohjainluokka (USBTMC, PyVISA, VCP)
+├── rtb                   # CLI-pikakäynnistin (./rtb ...)
+├── rtb_cli.py            # 4-kanavainen komentoriviohjain ja yksikköparseri
+├── scope_controller.py   # RTB2004-ohjainluokka (USBTMC, PyVISA, VCP, LAN)
+├── presets/
+│   ├── builtin/          # Yleiset presetit (audio, ripple, power-rail, logic3v3, logic5v)
+│   ├── projects/
+│   │   └── piezo_eq/     # Piezo EQ -projektin presetit (piezo-power/chain/eq/clip/amp)
+│   └── custom/           # Käyttäjän `./rtb preset save` -presetit
 ├── test_connection.py    # USB-tilan ja SCPI-yhteyden diagnostiikka
-├── take_screenshot.py    # Ruudunkaappausskripti
-├── measure_signals.py    # Kanavan 1 perussuureiden mittaus
-├── capture_waveform.py   # Aaltomuodon haku (CSV + PNG-kuvaaja)
-├── run.sh                # Komentorivikäynnistin ja venv-hallinta
+├── run.sh                # Yhteensopiva komentotiedosto (./run.sh test / ...)
 ├── requirements.txt      # Python-riippuvuudet
-├── data/                 # Tallennetut aaltomuodot (CSV/PNG, git-ohitettu)
-└── screenshots/          # Tallennetut kuvakaappaukset (PNG, git-ohitettu)
+├── data/                 # Kaapatut aaltomuodot (git-ohitettu)
+├── screenshots/          # Ruudunkaappaukset (git-ohitettu)
+└── reports/              # Generoidut labraraportit (git-ohitettu)
+```
+
+---
+
+## Käyttö Python-kirjastona
+
+```python
+from scope_controller import RTB2004
+
+with RTB2004() as scope:
+    print("Laite:", scope.get_id())
+    scope.configure_timebase(scale=500e-6)
+    scope.configure_channel(1, scale=0.5, coupling="AC", probe=10, bandwidth="B20", label="IN")
+    scope.configure_trigger(source="CHAN1", mode="AUTO", level=0.0, slope="POS")
+
+    meas = scope.measure_channel(1)
+    print("CH1 Vpp:", meas["PEAK"], "Freq:", meas["FREQ"])
+
+    scope.get_screenshot("screenshots/mittaus_1.png")
+    scope.get_waveforms(channels=[1], save_csv="data/m1.csv", save_plot="data/m1.png", fft=True)
 ```
 
 ---
@@ -165,7 +141,7 @@ rtb2004-automaatio/
 ## Vianmääritys
 
 - **Laite näkyy `lsusb`-listauksessa (`0aad:01d7`), mutta yhteys ei toimi:**
-  Tarkista, ettei oskilloskooppi ole MTP-tilassa. Vaihda USB-tilaksi **USB TMC** tai **USB VCP** ja aja `./run.sh test` uudelleen.
+  Tarkista, ettei oskilloskooppi ole MTP-tilassa. Vaihda USB-tilaksi **USB TMC** tai **USB VCP** ja aja `./run.sh test`.
 - **`Permission denied` laitteessa `/dev/usbtmc0`:**
   Lisää yllä mainittu `99-usbtmc.rules` udev-sääntö tai vaihda skooppi **USB VCP** -tilaan.
 - **`Permission denied` sarjaportissa `/dev/ttyACM0`:**

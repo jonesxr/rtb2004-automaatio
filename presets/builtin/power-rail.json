@@ -1,0 +1,43 @@
+{
+  "name": "power-rail",
+  "description": "Kahden DC-syöttölinjan (esim. +VCC ja VREF / +5V ja +3.3V) tarkistus",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.005,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "AUTO",
+    "slope": "POS",
+    "level": 2.5
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -2.0,
+      "coupling": "DC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "RAIL_1"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -2.0,
+      "coupling": "DC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "RAIL_2"
+    },
+    "3": { "enabled": false },
+    "4": { "enabled": false }
+  },
+  "probe_guide": {
+    "1": "Pääsyöttöjännite (DC, 2 V/div)",
+    "2": "Toissijainen syöttö / referenssijännite (DC, 2 V/div)"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "ripple",
+  "description": "Virtalähteen rippelin ja kohinan mittaus (AC, 20 mV/div, 20 MHz BW-rajoitin)",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.0001,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "AUTO",
+    "slope": "POS",
+    "level": 0.0
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 0.02,
+      "offset": 0.0,
+      "position": 0.0,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 1,
+      "label": "RIPPLE"
+    },
+    "2": { "enabled": false },
+    "3": { "enabled": false },
+    "4": { "enabled": false }
+  },
+  "probe_guide": {
+    "1": "Virtalinja (käytä 1x-mittapäätä ja lyhyttä maajousta, AC, 20 MHz BW)"
+  }
+}

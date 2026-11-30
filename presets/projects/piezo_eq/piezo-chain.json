@@ -1,0 +1,63 @@
+{
+  "name": "piezo-chain",
+  "description": "Piezo EQ: Koko 4-vaiheinen signaaliketju (Tulo -> U1A Preamp -> U1C EQ -> J2 Line Out)",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.0005,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "AUTO",
+    "slope": "POS",
+    "level": 0.0
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 0.2,
+      "offset": 0.0,
+      "position": 2.6,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "IN_J1"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 0.5,
+      "offset": 0.0,
+      "position": 0.9,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "PRE_U1A"
+    },
+    "3": {
+      "enabled": true,
+      "scale": 1.0,
+      "offset": 0.0,
+      "position": -0.9,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "EQ_U1C"
+    },
+    "4": {
+      "enabled": true,
+      "scale": 1.0,
+      "offset": 0.0,
+      "position": -2.6,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "LINE_J2"
+    }
+  },
+  "probe_guide": {
+    "1": "Tulosignaali J1 / generaattori (AC, 200 mV/div)",
+    "2": "Esivahvistimen lähtö U1A pin 1 (GAIN 2x-12x, AC, 500 mV/div)",
+    "3": "Tilt-EQ:n lähtö U1C pin 8 (AC, 1 V/div)",
+    "4": "Linjalähtö J2 LINE OUT (0 V DC -keskinen, AC, 1 V/div)"
+  }
+}

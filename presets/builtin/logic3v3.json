@@ -1,0 +1,63 @@
+{
+  "name": "logic3v3",
+  "description": "4-kanavainen 3,3 V digitaalilogiikka (I2C, SPI, UART, GPIO)",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.0001,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "NORM",
+    "slope": "POS",
+    "level": 1.65
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": 2.5,
+      "coupling": "DC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "D0"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": 0.8,
+      "coupling": "DC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "D1"
+    },
+    "3": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -0.9,
+      "coupling": "DC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "D2"
+    },
+    "4": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -2.6,
+      "coupling": "DC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "D3"
+    }
+  },
+  "probe_guide": {
+    "1": "Digitaalisignaali 0 / Kello (triggeri 1,65 V nouseva)",
+    "2": "Digitaalisignaali 1 / Data",
+    "3": "Digitaalisignaali 2",
+    "4": "Digitaalisignaali 3"
+  }
+}

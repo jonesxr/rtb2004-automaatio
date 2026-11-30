@@ -1,0 +1,53 @@
+{
+  "name": "piezo-clip",
+  "description": "Piezo EQ: Peak Clip -kynnys (+8,9 V) ja 50 ms LED-pulssi (Normal-triggeri CH3)",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.02,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN3",
+    "mode": "NORM",
+    "slope": "POS",
+    "level": 4.0
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 5.6,
+      "position": 1.0,
+      "coupling": "DC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "EQ_DC"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 5.6,
+      "position": 1.0,
+      "coupling": "DC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "VREF"
+    },
+    "3": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -2.5,
+      "coupling": "DC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "CLIP_LED"
+    },
+    "4": { "enabled": false }
+  },
+  "probe_guide": {
+    "1": "EQ lähtö U1C pin 8 (DC, keskitetty VREF 5,6 V -> kynnys +8,9 V)",
+    "2": "VREF-referenssi U1B pin 7 (n. +5,6 V DC)",
+    "3": "Peak Clip -lähtö U1D pin 14 / C9 (n. 50 ms pulssi, triggeri 4 V nouseva)"
+  }
+}

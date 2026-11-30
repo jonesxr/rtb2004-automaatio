@@ -10,12 +10,14 @@ venv/
 .venv/
 env/
 
-# Captured measurements and screenshots
+# Captured measurements, screenshots, and generated reports
 data/*.csv
 data/*.png
 screenshots/*.png
+reports/
 !data/.gitkeep
 !screenshots/.gitkeep
+!presets/custom/.gitkeep
 
 # OS / Editor
 .DS_Store

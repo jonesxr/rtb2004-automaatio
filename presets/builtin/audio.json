@@ -1,0 +1,43 @@
+{
+  "name": "audio",
+  "description": "Yleinen audiosignaalin tulo/lähtö-mittaus (AC-kytkentä, 1 ms/div)",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.001,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "AUTO",
+    "slope": "POS",
+    "level": 0.0
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 0.5,
+      "offset": 0.0,
+      "position": 1.5,
+      "coupling": "AC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "AUDIO_IN"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 1.0,
+      "offset": 0.0,
+      "position": -1.5,
+      "coupling": "AC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "AUDIO_OUT"
+    },
+    "3": { "enabled": false },
+    "4": { "enabled": false }
+  },
+  "probe_guide": {
+    "1": "Audiosignaalin tulo (AC, 500 mV/div)",
+    "2": "Audiosignaalin lähtö (AC, 1 V/div)"
+  }
+}

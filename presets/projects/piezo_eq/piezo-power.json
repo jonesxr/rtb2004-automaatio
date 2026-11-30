@@ -1,0 +1,63 @@
+{
+  "name": "piezo-power",
+  "description": "Piezo EQ: Syöttö (+12 V / +11,3 V), VREF (~5,6 V) sekä molempien AC-rippeli",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.002,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "AUTO",
+    "slope": "POS",
+    "level": 5.0
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -3.0,
+      "coupling": "DC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "VCC_11V3"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -3.0,
+      "coupling": "DC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "VREF_5V6"
+    },
+    "3": {
+      "enabled": true,
+      "scale": 0.02,
+      "offset": 0.0,
+      "position": 2.5,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "VCC_RIP"
+    },
+    "4": {
+      "enabled": true,
+      "scale": 0.02,
+      "offset": 0.0,
+      "position": 1.0,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "VREF_RIP"
+    }
+  },
+  "probe_guide": {
+    "1": "+VCC diodin D3 / R16 jälkeen (odotettu n. +11,3 V DC)",
+    "2": "VREF-virtuaalimaa U1B pin 7 (odotettu n. +5,6 V DC)",
+    "3": "+VCC rippeli AC-kytkennällä (20 mV/div, 20 MHz BW)",
+    "4": "VREF rippeli AC-kytkennällä (20 mV/div, 20 MHz BW)"
+  }
+}

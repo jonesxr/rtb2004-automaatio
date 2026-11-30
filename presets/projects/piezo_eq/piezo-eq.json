@@ -1,0 +1,43 @@
+{
+  "name": "piezo-eq",
+  "description": "Piezo EQ: Baxandall Tilt-EQ taajuusvaste ja vahvistus (käytä: ./rtb measure --gain 1 2)",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.0005,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "AUTO",
+    "slope": "POS",
+    "level": 0.0
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 0.5,
+      "offset": 0.0,
+      "position": 1.5,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "EQ_IN"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 1.0,
+      "offset": 0.0,
+      "position": -1.5,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "EQ_OUT"
+    },
+    "3": { "enabled": false },
+    "4": { "enabled": false }
+  },
+  "probe_guide": {
+    "1": "EQ:n tulo (U1A pin 1, AC, 500 mV/div) — testaa esim. 100 Hz, 700 Hz, 5 kHz",
+    "2": "EQ:n lähtö (U1C pin 8 tai J2 LINE OUT, AC, 1 V/div) — aja: ./rtb measure --gain 1 2"
+  }
+}

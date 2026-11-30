@@ -1,0 +1,14 @@
+#!/bin/bash
+# Pikakäynnistin Rohde & Schwarz RTB2004 -CLI:lle
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENV_PYTHON="$SCRIPT_DIR/venv/bin/python3"
+
+if [ ! -f "$VENV_PYTHON" ]; then
+    echo "Luodaan Python-virtuaaliympäristö ja asennetaan riippuvuudet..."
+    python3 -m venv "$SCRIPT_DIR/venv"
+    "$SCRIPT_DIR/venv/bin/pip" install -q -r "$SCRIPT_DIR/requirements.txt"
+fi
+
+exec "$VENV_PYTHON" "$SCRIPT_DIR/rtb_cli.py" "$@"

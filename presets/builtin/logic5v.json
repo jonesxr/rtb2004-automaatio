@@ -1,0 +1,63 @@
+{
+  "name": "logic5v",
+  "description": "4-kanavainen 5 V digitaalilogiikka / PWM (Arduino, AVR, TTL)",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.0002,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "NORM",
+    "slope": "POS",
+    "level": 2.5
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": 2.5,
+      "coupling": "DC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "D0_5V"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": 0.8,
+      "coupling": "DC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "D1_5V"
+    },
+    "3": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -0.9,
+      "coupling": "DC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "D2_5V"
+    },
+    "4": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -2.6,
+      "coupling": "DC",
+      "bandwidth": "FULL",
+      "probe": 10,
+      "label": "D3_5V"
+    }
+  },
+  "probe_guide": {
+    "1": "5 V signaali 0 (triggeri 2,5 V nouseva)",
+    "2": "5 V signaali 1",
+    "3": "5 V signaali 2",
+    "4": "5 V signaali 3"
+  }
+}

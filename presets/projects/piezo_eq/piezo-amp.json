@@ -1,0 +1,53 @@
+{
+  "name": "piezo-amp",
+  "description": "Piezo EQ: AB-kaiutinvahvistin (U2 + Q1/Q2) vahvistus, ylimenosärö ja leikkautuminen",
+  "acquisition": "RUN",
+  "timebase": {
+    "scale": 0.0005,
+    "position": 0.0
+  },
+  "trigger": {
+    "source": "CHAN1",
+    "mode": "AUTO",
+    "slope": "POS",
+    "level": 0.0
+  },
+  "channels": {
+    "1": {
+      "enabled": true,
+      "scale": 0.2,
+      "offset": 0.0,
+      "position": 1.8,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "AMP_IN"
+    },
+    "2": {
+      "enabled": true,
+      "scale": 2.0,
+      "offset": 0.0,
+      "position": -1.5,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "SPK_OUT"
+    },
+    "3": {
+      "enabled": true,
+      "scale": 0.05,
+      "offset": 0.0,
+      "position": -3.2,
+      "coupling": "AC",
+      "bandwidth": "B20",
+      "probe": 10,
+      "label": "VCC_SAG"
+    },
+    "4": { "enabled": false }
+  },
+  "probe_guide": {
+    "1": "Kaiutinvahvistimen tulo JP24 / C12 (AC, 200 mV/div)",
+    "2": "Kaiutinlähtö C11 jälkeen / LS1 8 ohmia (AC, 2 V/div — tarkista särö ja leikkautuminen)",
+    "3": "+VCC-jännitteen notkahdus kuormassa (AC, 50 mV/div)"
+  }
+}
